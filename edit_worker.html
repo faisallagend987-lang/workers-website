@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Worker | Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .form-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        input:focus, select:focus { outline: none; border-color: #3498db; }
+        .btn { padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 5px; }
+        .btn-save { background: #2ecc71; color: white; }
+        .btn-cancel { background: #95a5a6; color: white; }
+        .btn-delete { background: #e74c3c; color: white; width: 100%; margin-top: 20px; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 30px; }
+        .nav { background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; gap: 15px; }
+        .nav a { text-decoration: none; color: #333; padding: 8px 15px; border-radius: 5px; }
+        .nav a:hover { background: #f0f0f0; }
+        .worker-info { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; font-size: 14px; }
+        .worker-info p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/add-worker">Add Worker</a>
+            <a href="/admin/workers">View Workers</a>
+            <a href="/admin/logout" style="margin-left: auto; background: #e74c3c; color: white;">Logout</a>
+        </div>
+        
+        <!-- Edit Form -->
+        <div class="form-card">
+            <h1>Edit Worker #{{ worker.id }}</h1>
+            
+            <!-- Worker Info -->
+            <div class="worker-info">
+                <p><strong>Current Status:</strong> 
+                    {% if worker.is_active %}
+                    <span style="color: green;">Active</span>
+                    {% else %}
+                    <span style="color: red;">Inactive</span>
+                    {% endif %}
+                </p>
+                <p><strong>Added on:</strong> 
+                    {% if worker.added_date %}
+                        {{ worker.added_date.strftime('%Y-%m-%d') }}
+                    {% else %}
+                        Unknown
+                    {% endif %}
+                </p>
+            </div>
+            
+            <!-- Edit Form -->
+            <form method="POST" action="/admin/worker/{{ worker.id }}/update">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" value="{{ worker.name }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="skill">Skill / Profession</label>
+                    <input type="text" id="skill" name="skill" value="{{ worker.skill }}" required list="skills">
+                    <datalist id="skills">
+                        <option value="Plumber">
+                        <option value="Electrician">
+                        <option value="Painter">
+                        <option value="Carpenter">
+                        <option value="AC Repair">
+                        <option value="Cleaner">
+                    </datalist>
+                </div>
+                
+                <div class="form-group">
+                    <label for="area">Area in Pune</label>
+                    <input type="text" id="area" name="area" value="{{ worker.area }}" required list="areas">
+                    <datalist id="areas">
+                        <option value="Kothrud">
+                        <option value="Hinjewadi">
+                        <option value="Wakad">
+                        <option value="Viman Nagar">
+                        <option value="Baner">
+                        <option value="Aundh">
+                    </datalist>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number (10 digits)</label>
+                    <input type="tel" id="phone" name="phone" value="{{ worker.phone }}" 
+                           pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+                
+                <div class="btn-group">
+                    <a href="/admin/workers" class="btn btn-cancel">Cancel</a>
+                    <button type="submit" class="btn btn-save">Save Changes</button>
+                </div>
+            </form>
+            
+            <!-- Delete Button -->
+            <a href="/admin/worker/{{ worker.id }}/delete" 
+               class="btn btn-delete"
+               onclick="return confirm('Permanently delete worker {{ worker.name }}? This cannot be undone.')">
+                Delete This Worker
+            </a>
+            
+            <!-- Additional Actions -->
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                <h3>Additional Actions</h3>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <a href="/admin/worker/{{ worker.id }}/toggle" 
+                       class="btn" 
+                       style="background: #f1c40f; color: #333;"
+                       onclick="return confirm('{% if worker.is_active %}Deactivate{% else %}Activate{% endif %} this worker?')">
+                        {% if worker.is_active %}Deactivate{% else %}Activate{% endif %} Worker
+                    </a>
+                    
+                    <a href="/workers" target="_blank" class="btn" style="background: #3498db; color: white;">
+                        View on Public Site
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Phone number validation
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+        
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const phone = document.getElementById('phone').value;
+            if (phone.length !== 10) {
+                e.preventDefault();
+                alert('Phone number must be exactly 10 digits');
+                document.getElementById('phone').focus();
+            }
+        });
+        
+        // Auto-focus name field
+        document.getElementById('name').focus();
+    </script>
+</body>
+</html>

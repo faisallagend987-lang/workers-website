@@ -1,0 +1,10 @@
+Flask==2.2.5
+Flask-SQLAlchemy==3.0.3
+Flask-Login==0.6.2
+werkzeug==2.3.7
+bcrypt==4.0.1
+python-dotenv==1.0.0
+razorpay==1.4.4
+gunicorn==20.1.0
+psycopg2-binary==2.9.7
+python-dotenv==1.0.0

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies | LocalWorkers Pune</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='policy.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation (Same as index) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>LocalWorkers</span><span class="logo-city">Pune</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/workers">Find Workers</a>
+                <a href="/policy" class="active">Policies</a>
+                <a href="/admin" class="admin-link">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Policy Page Header -->
+    <section class="policy-header">
+        <div class="container">
+            <h1>Our Policies</h1>
+            <p>Transparent guidelines for using LocalWorkers Pune service</p>
+        </div>
+    </section>
+
+    <!-- Policy Content -->
+    <section class="policy-content">
+        <div class="container">
+            <!-- Table of Contents -->
+            <div class="toc-container">
+                <h3><i class="fas fa-list"></i> Table of Contents</h3>
+                <div class="toc-links">
+                    <a href="#privacy" class="toc-link">
+                        <i class="fas fa-shield-alt"></i> Privacy Policy
+                    </a>
+                    <a href="#refund" class="toc-link">
+                        <i class="fas fa-undo-alt"></i> Refund Policy
+                    </a>
+                    <a href="#terms" class="toc-link">
+                        <i class="fas fa-file-contract"></i> Terms & Conditions
+                    </a>
+                    <a href="#contact" class="toc-link">
+                        <i class="fas fa-headset"></i> Contact Support
+                    </a>
+                </div>
+            </div>
+
+            <!-- Privacy Policy -->
+            <div class="policy-section" id="privacy">
+                <div class="section-header">
+                    <i class="fas fa-shield-alt section-icon"></i>
+                    <h2>Privacy Policy</h2>
+                </div>
+                <div class="section-content">
+                    <p class="last-updated"><strong>Last Updated:</strong> January 1, 2024</p>
+                    
+                    <div class="policy-card">
+                        <h3>1. Information We Collect</h3>
+                        <p>We collect minimal information necessary to provide our services:</p>
+                        <ul>
+                            <li>Worker information (name, skill, area, phone number) added by admin</li>
+                            <li>Payment transaction details (via Razorpay)</li>
+                            <li>Anonymous usage data for service improvement</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>2. How We Use Information</h3>
+                        <p>Your data is used solely for:</p>
+                        <ul>
+                            <li>Displaying worker profiles to users</li>
+                            <li>Processing payments for contact unlocking</li>
+                            <li>Maintaining service functionality</li>
+                            <li>Legal compliance and fraud prevention</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>3. Data Protection</h3>
+                        <p>We implement security measures to protect your information:</p>
+                        <ul>
+                            <li>Phone numbers are masked until payment confirmation</li>
+                            <li>Payment details processed securely via Razorpay</li>
+                            <li>Regular security audits and updates</li>
+                            <li>Limited admin access to sensitive data</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>4. Third-Party Services</h3>
+                        <p>We use trusted third-party services:</p>
+                        <ul>
+                            <li><strong>Razorpay:</strong> Payment processing</li>
+                            <li><strong>Hosting Provider:</strong> Website hosting</li>
+                            <li>No data sold to advertisers or marketing companies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Refund Policy -->
+            <div class="policy-section" id="refund">
+                <div class="section-header">
+                    <i class="fas fa-undo-alt section-icon"></i>
+                    <h2>Refund Policy</h2>
+                </div>
+                <div class="section-content">
+                    <div class="policy-card">
+                        <h3>Refund Eligibility</h3>
+                        <p>Refunds are provided in specific cases:</p>
+                        <ul>
+                            <li><strong>Technical Issues:</strong> If payment succeeded but contact not unlocked</li>
+                            <li><strong>Duplicate Payment:</strong> Accidental multiple charges for same worker</li>
+                            <li><strong>Incorrect Worker:</strong> Wrong worker profile displayed (admin error)</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card warning">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Non-Refundable Cases</h3>
+                        <p>Refunds are NOT provided for:</p>
+                        <ul>
+                            <li>Successful contact unlock (service delivered)</li>
+                            <li>Worker not responding or unavailable</li>
+                            <li>Quality of work issues (we're a contact platform, not service provider)</li>
+                            <li>Change of mind after unlocking contact</li>
+                            <li>User error in payment process</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>Refund Process</h3>
+                        <ol>
+                            <li>Contact support within 7 days of payment</li>
+                            <li>Provide payment transaction ID</li>
+                            <li>Explain reason for refund request</li>
+                            <li>Verification by admin (2-3 business days)</li>
+                            <li>Refund processed via original payment method (7-10 business days)</li>
+                        </ol>
+                        <p class="contact-refund"><i class="fas fa-envelope"></i> Email refund requests to: refunds@localworkerspune.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="policy-section" id="terms">
+                <div class="section-header">
+                    <i class="fas fa-file-contract section-icon"></i>
+                    <h2>Terms & Conditions</h2>
+                </div>
+                <div class="section-content">
+                    <div class="policy-card">
+                        <h3>1. Service Description</h3>
+                        <p>LocalWorkers Pune is a contact facilitation platform:</p>
+                        <ul>
+                            <li>We connect users with local workers in Pune</li>
+                            <li>We DO NOT provide the actual services (plumbing, electrical, etc.)</li>
+                            <li>We DO NOT guarantee worker availability, quality, or pricing</li>
+                            <li>Users contact workers directly after unlocking contact</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>2. User Responsibilities</h3>
+                        <p>By using our service, you agree to:</p>
+                        <ul>
+                            <li>Use contact information only for intended purpose</li>
+                            <li>Not harass, spam, or misuse worker contact details</li>
+                            <li>Verify worker credentials and negotiate terms directly</li>
+                            <li>Not share unlocked contact details with others</li>
+                            <li>Make payments only through our secure gateway</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>3. Payment Terms</h3>
+                        <ul>
+                            <li>Contact unlock fee: ₹99 per worker (non-refundable after successful unlock)</li>
+                            <li>Additional GST applicable as per Indian law</li>
+                            <li>Payment processed securely via Razorpay</li>
+                            <li>Unlocked contacts remain accessible indefinitely</li>
+                            <li>No subscription or hidden charges</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>4. Limitations of Liability</h3>
+                        <p>We are not liable for:</p>
+                        <ul>
+                            <li>Quality of work provided by workers</li>
+                            <li>Pricing disputes between users and workers</li>
+                            <li>Worker availability or scheduling issues</li>
+                            <li>Damages or losses from services rendered</li>
+                            <li>Technical issues beyond our control</li>
+                        </ul>
+                        <p class="disclaimer"><i class="fas fa-exclamation-circle"></i> We only facilitate contact. All service agreements are between user and worker.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <h3>5. Account Termination</h3>
+                        <p>We may terminate or suspend access for:</p>
+                        <ul>
+                            <li>Violation of these terms</li>
+                            <li>Fraudulent or illegal activities</li>
+                            <li>Abuse of the platform or workers</li>
+                            <li>Payment fraud or chargebacks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="policy-section" id="contact">
+                <div class="section-header">
+                    <i class="fas fa-headset section-icon"></i>
+                    <h2>Contact Support</h2>
+                </div>
+                <div class="section-content">
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email Support</h3>
+                            <p>For general inquiries and support</p>
+                            <a href="mailto:support@localworkerspune.com">support@localworkerspune.com</a>
+                            <p class="response-time">Response: Within 24 hours</p>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fas fa-undo-alt"></i>
+                            <h3>Refund Requests</h3>
+                            <p>For refund inquiries and claims</p>
+                            <a href="mailto:refunds@localworkerspune.com">refunds@localworkerspune.com</a>
+                            <p class="response-time">Response: 2-3 business days</p>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fas fa-phone"></i>
+                            <h3>Phone Support</h3>
+                            <p>For urgent matters only</p>
+                            <a href="tel:+919876543210">+91 98765 43210</a>
+                            <p class="response-time">Mon-Fri, 10AM-6PM IST</p>
+                        </div>
+
+                        <div class="contact-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Registered Office</h3>
+                            <p>LocalWorkers Pune</p>
+                            <address>
+                                123 Business Plaza,<br>
+                                Pune, Maharashtra 411001<br>
+                                India
+                            </address>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Footer -->
+            <div class="policy-footer">
+                <p><i class="fas fa-info-circle"></i> These policies are subject to change. Check this page periodically for updates.</p>
+                <p class="last-updated-footer"><strong>Last updated:</strong> January 1, 2024</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LocalWorkers Pune</h3>
+                    <p>Connecting Pune residents with skilled local workers since 2024.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/workers">Find Workers</a>
+                    <a href="/policy">Privacy Policy</a>
+                    <a href="/policy#refund">Refund Policy</a>
+                    <a href="/policy#terms">Terms & Conditions</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
+                    <p><i class="fas fa-envelope"></i> support@localworkerspune.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LocalWorkers Pune. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu (Same as index) -->
+    <div class="mobile-menu">
+        <button class="close-menu"><i class="fas fa-times"></i></button>
+        <a href="/">Home</a>
+        <a href="/workers">Find Workers</a>
+        <a href="/policy">Policies</a>
+        <a href="/admin">Admin Login</a>
+    </div>
+
+    <!-- Include both scripts -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='policy.js') }}"></script>
+</body>
+</html>

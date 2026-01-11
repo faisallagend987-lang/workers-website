@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Workers in Pune | LocalWorkers Pune</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='workers.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <!-- Global Payment Configuration -->
+    <script>
+        window.razorpayConfig = {
+            key_id: "{{ razorpay_key_id }}",
+            amount: 9900, // ₹99 in paise
+            currency: "INR",
+            name: "LocalWorkers Pune",
+            description: "Unlock Worker Contact",
+            prefill: {
+                name: "",
+                email: "",
+                contact: ""
+            },
+            theme: {
+                color: "#28a745"
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>LocalWorkers</span><span class="logo-city">Pune</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/workers" class="active">Find Workers</a>
+                <a href="/policy">Policies</a>
+                <a href="/admin" class="admin-link">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Workers Page Header -->
+    <section class="workers-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>Find Skilled Workers in <span class="highlight">Pune</span></h1>
+                <p>Browse verified local workers. Unlock contact details for ₹99 per worker.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workers Listing -->
+    <section class="workers-listing">
+        <div class="container">
+            <div class="results-info">
+                <h2 id="results-count">
+                    {% if workers %}
+                        Showing {{ workers|length }} Workers in Pune
+                    {% else %}
+                        Showing 0 Workers in Pune
+                    {% endif %}
+                </h2>
+                <div class="sort-options">
+                    <label for="sort-by">Sort by:</label>
+                    <select id="sort-by" class="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="skill">Skill</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Workers Grid -->
+            <div class="workers-grid" id="workers-grid">
+                {% if workers and workers|length > 0 %}
+                    {% for worker in workers %}
+                    <div class="worker-card" data-skill="{{ worker.skill.lower() if worker.skill else '' }}" 
+                                              data-area="{{ worker.area.lower().replace(' ', '-') if worker.area else '' }}"
+                                              data-worker-id="{{ worker.id }}"
+                                              id="worker-{{ worker.id }}">
+                        <div class="worker-header">
+                            <div class="worker-avatar {{ worker.skill.lower().replace(' ', '-') if worker.skill else '' }}">
+                                {% if worker.skill == 'Plumber' %}
+                                    <i class="fas fa-faucet"></i>
+                                {% elif worker.skill == 'Electrician' %}
+                                    <i class="fas fa-bolt"></i>
+                                {% elif worker.skill == 'Painter' %}
+                                    <i class="fas fa-paint-roller"></i>
+                                {% elif worker.skill == 'Carpenter' %}
+                                    <i class="fas fa-hammer"></i>
+                                {% elif worker.skill == 'AC Repair' %}
+                                    <i class="fas fa-wind"></i>
+                                {% elif worker.skill == 'Cleaner' %}
+                                    <i class="fas fa-soap"></i>
+                                {% else %}
+                                    <i class="fas fa-user-hard-hat"></i>
+                                {% endif %}
+                            </div>
+                            <div class="worker-info">
+                                <h3 class="worker-name">{{ worker.name if worker.name else 'Unknown' }}</h3>
+                                <div class="worker-meta">
+                                    <span class="worker-skill">
+                                        <i class="fas fa-tools"></i> 
+                                        {{ worker.skill if worker.skill else 'General' }}
+                                    </span>
+                                    <span class="worker-area">
+                                        <i class="fas fa-map-marker-alt"></i> 
+                                        {{ worker.area if worker.area else 'Pune' }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="worker-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value">2+ Years</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Rating:</span>
+                                <span class="detail-value">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    4.5
+                                </span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Added:</span>
+                                <span class="detail-value">
+                                    {% if worker.added_date %}
+                                        {{ worker.added_date.strftime('%d %b %Y') }}
+                                    {% else %}
+                                        Recently
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="phone-section">
+                            <div class="phone-label">
+                                <i class="fas fa-phone"></i> Contact Number:
+                            </div>
+                            <div class="phone-number {% if worker.payment_done %}unlocked{% else %}locked{% endif %}" 
+                                 id="phone-{{ worker.id }}">
+                                {% if worker.payment_done %}
+                                    <!-- Already paid - Show full number -->
+                                    <span class="full-number">{{ worker.display_phone }}</span>
+                                    <i class="fas fa-check-circle unlock-icon"></i>
+                                {% else %}
+                                    <!-- Not paid - Show masked number -->
+                                    <span class="masked-number">{{ worker.display_phone }}</span>
+                                    <i class="fas fa-lock lock-icon"></i>
+                                {% endif %}
+                            </div>
+                            <div class="payment-status" id="payment-status-{{ worker.id }}">
+                                {% if worker.payment_done %}
+                                    <span class="status-badge paid">
+                                        <i class="fas fa-check-circle"></i> Unlocked
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge unpaid">
+                                        <i class="fas fa-lock"></i> Locked
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        {% if not worker.payment_done %}
+                            <!-- Only show unlock button if not paid -->
+                            <button class="unlock-btn" 
+                                    data-worker-id="{{ worker.id }}" 
+                                    data-worker-name="{{ worker.name }}"
+                                    id="unlock-btn-{{ worker.id }}">
+                                <i class="fas fa-unlock-alt"></i>
+                                Unlock Contact @ ₹99
+                            </button>
+                        {% else %}
+                            <!-- Already unlocked message -->
+                            <button class="unlocked-btn" disabled>
+                                <i class="fas fa-check-circle"></i>
+                                Contact Unlocked
+                            </button>
+                        {% endif %}
+                        
+                        <div class="unlock-info">
+                            <p><i class="fas fa-info-circle"></i> One-time payment. Contact details unlocked forever.</p>
+                        </div>
+                        
+                        <!-- Payment Processing Indicator (Hidden by default) -->
+                        <div class="payment-processing" id="processing-{{ worker.id }}" style="display: none;">
+                            <div class="processing-spinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Processing Payment...
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- No Workers Message -->
+                    <div class="no-workers" style="grid-column: 1 / -1; text-align: center; padding: 80px 20px;">
+                        <i class="fas fa-users-slash" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: #555; margin-bottom: 10px;">No Workers Available</h3>
+                        <p style="color: #777;">Check back soon or contact admin to add workers.</p>
+                        <p style="color: #999; font-size: 0.9rem; margin-top: 20px;">
+                            <i class="fas fa-info-circle"></i>
+                            Admin can add workers through the admin panel.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Status Messages (Hidden) -->
+    <div id="payment-success-toast" class="toast success" style="display: none;">
+        <i class="fas fa-check-circle"></i>
+        <span>Payment Successful! Phone number unlocked.</span>
+    </div>
+    
+    <div id="payment-error-toast" class="toast error" style="display: none;">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="error-message">Payment failed. Please try again.</span>
+    </div>
+    
+    <div id="payment-processing-toast" class="toast info" style="display: none;">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Processing payment...</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LocalWorkers Pune</h3>
+                    <p>Connecting Pune residents with skilled local workers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/workers">Find Workers</a>
+                    <a href="/policy">Privacy Policy</a>
+                    <a href="/policy#refund">Refund Policy</a>
+                    <a href="/policy#terms">Terms & Conditions</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
+                    <p><i class="fas fa-envelope"></i> support@localworkerspune.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LocalWorkers Pune. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="close-menu"><i class="fas fa-times"></i></button>
+        <a href="/">Home</a>
+        <a href="/workers">Find Workers</a>
+        <a href="/policy">Policies</a>
+        <a href="/admin">Admin Login</a>
+    </div>
+
+    <!-- Include both scripts -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='workers.js') }}"></script>
+    
+    <script>
+        // Workers page JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Workers page loaded with payment integration');
+            
+            // Filter functionality (unchanged)
+            const sortSelect = document.getElementById('sort-by');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function() {
+                    const workerCards = document.querySelectorAll('.worker-card');
+                    const cardsArray = Array.from(workerCards);
+                    
+                    if (this.value === 'name') {
+                        cardsArray.sort((a, b) => {
+                            const nameA = a.querySelector('.worker-name').textContent.toLowerCase();
+                            const nameB = b.querySelector('.worker-name').textContent.toLowerCase();
+                            return nameA.localeCompare(nameB);
+                        });
+                    } else if (this.value === 'skill') {
+                        cardsArray.sort((a, b) => {
+                            const skillA = a.querySelector('.worker-skill').textContent.toLowerCase();
+                            const skillB = b.querySelector('.worker-skill').textContent.toLowerCase();
+                            return skillA.localeCompare(skillB);
+                        });
+                    }
+                    
+                    // Reorder cards
+                    const grid = document.getElementById('workers-grid');
+                    cardsArray.forEach(card => grid.appendChild(card));
+                });
+            }
+            
+            // Toast notification functions
+            function showToast(elementId, duration = 3000) {
+                const toast = document.getElementById(elementId);
+                if (toast) {
+                    toast.style.display = 'flex';
+                    setTimeout(() => {
+                        toast.style.display = 'none';
+                    }, duration);
+                }
+            }
+            
+            function updateWorkerUI(workerId, phoneNumber) {
+                // Update phone display
+                const phoneElement = document.getElementById(`phone-${workerId}`);
+                if (phoneElement) {
+                    phoneElement.innerHTML = `
+                        <span class="full-number">${phoneNumber}</span>
+                        <i class="fas fa-check-circle unlock-icon"></i>
+                    `;
+                    phoneElement.classList.remove('locked');
+                    phoneElement.classList.add('unlocked');
+                }
+                
+                // Update payment status
+                const statusElement = document.getElementById(`payment-status-${workerId}`);
+                if (statusElement) {
+                    statusElement.innerHTML = `
+                        <span class="status-badge paid">
+                            <i class="fas fa-check-circle"></i> Unlocked
+                        </span>
+                    `;
+                }
+                
+                // Replace unlock button with unlocked button
+                const unlockBtn = document.getElementById(`unlock-btn-${workerId}`);
+                if (unlockBtn) {
+                    unlockBtn.outerHTML = `
+                        <button class="unlocked-btn" disabled>
+                            <i class="fas fa-check-circle"></i>
+                            Contact Unlocked
+                        </button>
+                    `;
+                }
+                
+                // Hide processing indicator
+                const processingElement = document.getElementById(`processing-${workerId}`);
+                if (processingElement) {
+                    processingElement.style.display = 'none';
+                }
+            }
+            
+            // Payment success handler (called from workers.js)
+            window.handlePaymentSuccess = function(workerId, phoneNumber) {
+                updateWorkerUI(workerId, phoneNumber);
+                showToast('payment-success-toast', 5000);
+            };
+            
+            window.handlePaymentError = function(errorMessage) {
+                const errorElement = document.getElementById('error-message');
+                if (errorElement) {
+                    errorElement.textContent = errorMessage;
+                }
+                showToast('payment-error-toast', 5000);
+                
+                // Hide all processing indicators
+                document.querySelectorAll('.payment-processing').forEach(el => {
+                    el.style.display = 'none';
+                });
+            };
+            
+            window.showPaymentProcessing = function(workerId) {
+                const processingElement = document.getElementById(`processing-${workerId}`);
+                if (processingElement) {
+                    processingElement.style.display = 'block';
+                }
+                showToast('payment-processing-toast', 2000);
+            };
+        });
+    </script>
+</body>
+</html>

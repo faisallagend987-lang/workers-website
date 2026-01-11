@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Worker | Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            min-height: 100vh;
+            background: #f8f9fa;
+            padding: 40px 0;
+        }
+        
+        .admin-navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+        
+        .admin-navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .admin-brand i {
+            color: #3498db;
+            font-size: 1.5rem;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: #f8f9fa;
+        }
+        
+        .nav-links a.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .add-worker-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .form-header p {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .skill-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .skill-option {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .skill-option:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+        }
+        
+        .skill-option.selected {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .area-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .area-option {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .area-option:hover {
+            border-color: #3498db;
+        }
+        
+        .area-option.selected {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-error {
+            background: #fee;
+            color: #c0392b;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .alert-success {
+            background: #eff;
+            color: #27ae60;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .form-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .form-note i {
+            color: #f1c40f;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .add-worker-form {
+                padding: 25px;
+            }
+            
+            .skill-options,
+            .area-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Navbar -->
+        <nav class="admin-navbar">
+            <div class="container">
+                <a href="{{ url_for('admin_dashboard') }}" class="admin-brand">
+                    <i class="fas fa-lock"></i>
+                    <span>Admin Panel</span>
+                </a>
+                
+                <div class="admin-user">
+                    <div class="nav-links">
+                        <a href="{{ url_for('admin_dashboard') }}">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </a>
+                        <a href="{{ url_for('add_worker') }}" class="active">
+                            <i class="fas fa-user-plus"></i>
+                            Add Worker
+                        </a>
+                        <a href="{{ url_for('view_workers') }}">
+                            <i class="fas fa-users"></i>
+                            View Workers
+                        </a>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-user-circle"></i>
+                        <span>{{ username }}</span>
+                        <a href="{{ url_for('admin_logout') }}" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Add Worker Form -->
+        <div class="container">
+            <div class="add-worker-form">
+                <div class="form-header">
+                    <h1><i class="fas fa-user-plus"></i> Add New Worker</h1>
+                    <p>Fill in the details to add a new worker to the platform</p>
+                </div>
+                
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'message' else 'info' }}">
+                            <i class="fas fa-{% if category == 'error' %}exclamation-circle{% elif category == 'success' %}check-circle{% else %}info-circle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                {% endwith %}
+                
+                <form method="POST" action="{{ url_for('add_worker') }}">
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            <i class="fas fa-user"></i> Full Name
+                        </label>
+                        <input type="text" 
+                               id="name" 
+                               name="name" 
+                               class="form-control" 
+                               placeholder="Enter worker's full name"
+                               required
+                               autofocus>
+                    </div>
+                    
+                    <!-- Skill Field -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-tools"></i> Skill / Profession
+                        </label>
+                        <input type="text" 
+                               id="skill" 
+                               name="skill" 
+                               class="form-control" 
+                               placeholder="Select or type skill"
+                               required
+                               list="skill-list">
+                        
+                        <datalist id="skill-list">
+                            <option value="Plumber">
+                            <option value="Electrician">
+                            <option value="Painter">
+                            <option value="Carpenter">
+                            <option value="AC Repair">
+                            <option value="Cleaner">
+                            <option value="Mason">
+                            <option value="Welder">
+                            <option value="Mechanic">
+                            <option value="Gardener">
+                        </datalist>
+                        
+                        <div class="skill-options">
+                            <div class="skill-option" data-skill="Plumber">
+                                <i class="fas fa-faucet"></i>
+                                <div>Plumber</div>
+                            </div>
+                            <div class="skill-option" data-skill="Electrician">
+                                <i class="fas fa-bolt"></i>
+                                <div>Electrician</div>
+                            </div>
+                            <div class="skill-option" data-skill="Painter">
+                                <i class="fas fa-paint-roller"></i>
+                                <div>Painter</div>
+                            </div>
+                            <div class="skill-option" data-skill="Carpenter">
+                                <i class="fas fa-hammer"></i>
+                                <div>Carpenter</div>
+                            </div>
+                            <div class="skill-option" data-skill="AC Repair">
+                                <i class="fas fa-wind"></i>
+                                <div>AC Repair</div>
+                            </div>
+                            <div class="skill-option" data-skill="Cleaner">
+                                <i class="fas fa-soap"></i>
+                                <div>Cleaner</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Area Field -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> Area in Pune
+                        </label>
+                        <input type="text" 
+                               id="area" 
+                               name="area" 
+                               class="form-control" 
+                               placeholder="Select or type area"
+                               required
+                               list="area-list">
+                        
+                        <datalist id="area-list">
+                            <option value="Kothrud">
+                            <option value="Hinjewadi">
+                            <option value="Wakad">
+                            <option value="Viman Nagar">
+                            <option value="Baner">
+                            <option value="Aundh">
+                            <option value="Shivajinagar">
+                            <option value="Deccan">
+                            <option value="Karve Nagar">
+                            <option value="Warje">
+                        </datalist>
+                        
+                        <div class="area-options">
+                            <div class="area-option" data-area="Kothrud">Kothrud</div>
+                            <div class="area-option" data-area="Hinjewadi">Hinjewadi</div>
+                            <div class="area-option" data-area="Wakad">Wakad</div>
+                            <div class="area-option" data-area="Viman Nagar">Viman Nagar</div>
+                            <div class="area-option" data-area="Baner">Baner</div>
+                            <div class="area-option" data-area="Aundh">Aundh</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone Field -->
+                    <div class="form-group">
+                        <label for="phone" class="form-label">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <input type="tel" 
+                               id="phone" 
+                               name="phone" 
+                               class="form-control" 
+                               placeholder="Enter 10-digit mobile number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+                        <small style="color: #666; margin-top: 5px; display: block;">
+                            Enter 10-digit Indian mobile number (this will be masked on public site)
+                        </small>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        Add Worker to Database
+                    </button>
+                </form>
+                
+                <div class="form-note">
+                    <p><i class="fas fa-info-circle"></i> 
+                        <strong>Note:</strong> After adding, the worker will immediately appear on the public workers page. 
+                        Phone number will be masked (**********) until users pay ₹99 to unlock.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Skill selection
+        document.querySelectorAll('.skill-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all
+                document.querySelectorAll('.skill-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked
+                this.classList.add('selected');
+                
+                // Update input field
+                document.getElementById('skill').value = this.dataset.skill;
+            });
+        });
+        
+        // Area selection
+        document.querySelectorAll('.area-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all
+                document.querySelectorAll('.area-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked
+                this.classList.add('selected');
+                
+                // Update input field
+                document.getElementById('area').value = this.dataset.area;
+            });
+        });
+        
+        // Phone number validation
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+        
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const phone = document.getElementById('phone').value;
+            if (phone.length !== 10) {
+                e.preventDefault();
+                alert('Phone number must be exactly 10 digits');
+                document.getElementById('phone').focus();
+            }
+        });
+    </script>
+</body>
+</html>

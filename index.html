@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalWorkers Pune | Find Skilled Workers in Pune</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>LocalWorkers</span><span class="logo-city">Pune</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/workers">Find Workers</a>
+                <a href="/policy">Policies</a>
+                <a href="/admin" class="admin-link">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Trusted Local Workers in <span class="highlight">Pune</span></h1>
+                <p class="hero-subtitle">Connect with skilled plumbers, electricians, carpenters, painters, and more. Verified workers ready to help you.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-user-check"></i>
+                        <div>
+                            <h3>500+</h3>
+                            <p>Verified Workers</p>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <h3>4.8/5</h3>
+                            <p>Customer Rating</p>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>< 24h</h3>
+                            <p>Response Time</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="/workers" class="cta-button">
+                    <i class="fas fa-search"></i>
+                    Find Workers in Pune
+                </a>
+                <p class="cta-note">Click above to browse available workers in your area</p>
+            </div>
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='pop.png') }}" alt="Local Workers in Pune">
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Browse Workers</h3>
+                    <p>Search through verified workers by skill and area in Pune</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>Unlock Contact</h3>
+                    <p>Pay ₹99 to unlock a worker's contact details</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Get Work Done</h3>
+                    <p>Contact the worker directly and get your job completed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2>Popular Worker Categories</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <i class="fas fa-faucet"></i>
+                    <h3>Plumbers</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Electricians</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-paint-roller"></i>
+                    <h3>Painters</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-hammer"></i>
+                    <h3>Carpenters</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>AC Repair</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-soap"></i>
+                    <h3>Cleaners</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LocalWorkers Pune</h3>
+                    <p>Connecting Pune residents with skilled local workers since 2024.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/workers">Find Workers</a>
+                    <a href="/policy">Privacy Policy</a>
+                    <a href="/policy#refund">Refund Policy</a>
+                    <a href="/policy#terms">Terms & Conditions</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
+                    <p><i class="fas fa-envelope"></i> support@localworkerspune.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LocalWorkers Pune. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div class="mobile-menu">
+        <button class="close-menu"><i class="fas fa-times"></i></button>
+        <a href="/">Home</a>
+        <a href="/workers">Find Workers</a>
+        <a href="/policy">Policies</a>
+        <a href="/admin">Admin Login</a>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
